@@ -6,7 +6,7 @@
 
 #include <string>
 
-namespace mini3d {
+namespace milkman3d {
 
 // RAII Cairo canvas for vector overlays. Draw on cr(), then call commit(image)
 // to composite the premultiplied ARGB canvas over an sRGB image.
@@ -44,4 +44,4 @@ void drawSpacedText(cairo_t *cr, const std::string &text, float x, float y, floa
 void drawSoftText(cairo_t *cr, const std::string &text, float x, float y, float alpha, bool centered, bool spaced,
                   float spacing, float shadowScale);
 
-} // namespace mini3d
+} // namespace milkman3d

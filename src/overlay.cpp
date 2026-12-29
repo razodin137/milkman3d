@@ -1,8 +1,8 @@
-#include <mini3d/overlay.hpp>
+#include <milkman3d/overlay.hpp>
 
 #include <algorithm>
 
-namespace mini3d {
+namespace milkman3d {
 namespace {
 
 void drawSpacedRaw(cairo_t *cr, const std::string &text, float x, float y, float spacing) {
@@ -100,4 +100,4 @@ void compositeOverlay(Image &img, cairo_surface_t *surface) {
   }
 }
 
-} // namespace mini3d
+} // namespace milkman3d

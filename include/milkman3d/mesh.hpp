@@ -5,7 +5,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace mini3d {
+namespace milkman3d {
 
 // ---------------------------------------------------------------------------
 // Materials
@@ -558,4 +558,4 @@ inline Mesh groundPlane(float width, float depth, int nx = 48, int nz = 48) {
 
 } // namespace meshgen
 
-} // namespace mini3d
+} // namespace milkman3d

@@ -4,7 +4,7 @@
 #include <cmath>
 #include <cstdint>
 
-namespace mini3d {
+namespace milkman3d {
 
 constexpr float PI = 3.14159265358979323846f;
 constexpr float TAU = 6.28318530717958647692f;
@@ -404,4 +404,4 @@ inline float wrapIndex(float x, float n) {
   return r < 0.0f ? r + n : r;
 }
 
-} // namespace mini3d
+} // namespace milkman3d

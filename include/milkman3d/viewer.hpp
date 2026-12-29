@@ -4,10 +4,10 @@
 
 #include <string>
 
-namespace mini3d {
+namespace milkman3d {
 
 struct ViewerOptions {
-  std::string title = "mini3d";
+  std::string title = "milkman3d";
   int renderW = 480;
   int renderH = 270;
   int windowW = 1280;
@@ -24,4 +24,4 @@ struct ViewerOptions {
 // C reset view, Q/Esc quit.
 int runViewer(Player &player, const ViewerOptions &opts);
 
-} // namespace mini3d
+} // namespace milkman3d

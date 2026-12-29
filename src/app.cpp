@@ -1,7 +1,7 @@
-#include <mini3d/app.hpp>
+#include <milkman3d/app.hpp>
 
-#include <mini3d/renderer.hpp>
-#include <mini3d/viewer.hpp>
+#include <milkman3d/renderer.hpp>
+#include <milkman3d/viewer.hpp>
 
 #include <cairo/cairo.h>
 
@@ -13,7 +13,7 @@
 #include <string>
 #include <sys/stat.h>
 
-namespace mini3d {
+namespace milkman3d {
 namespace {
 
 bool fileExists(const std::string &path) {
@@ -224,4 +224,4 @@ int runApp(Player &player, int argc, char **argv, const AppOptions &opts) {
   return 0;
 }
 
-} // namespace mini3d
+} // namespace milkman3d

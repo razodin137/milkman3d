@@ -1,14 +1,14 @@
 #include "scene.hpp"
 
-#include <mini3d/overlay.hpp>
-#include <mini3d/renderer.hpp>
+#include <milkman3d/overlay.hpp>
+#include <milkman3d/renderer.hpp>
 
 #include <algorithm>
 #include <cmath>
 
 namespace {
 
-using namespace mini3d;
+using namespace milkman3d;
 
 inline float clamp01(float x) { return std::max(0.0f, std::min(1.0f, x)); }
 inline float smoothstepF(float a, float b, float x) {
@@ -95,7 +95,7 @@ void applyHelloOverlay(Image &img, float t) {
 
     selectFont(cr, "C059", CAIRO_FONT_SLANT_ITALIC, CAIRO_FONT_WEIGHT_BOLD, 138.0f * S);
     cairo_set_source_rgba(cr, 1.0f, 0.95f, 0.85f, titleAlpha);
-    drawSoftText(cr, "mini3d", cx, 240.0f * S + slide, titleAlpha, true, false, 0.0f, S * 1.15f);
+    drawSoftText(cr, "milkman3d", cx, 240.0f * S + slide, titleAlpha, true, false, 0.0f, S * 1.15f);
   }
 
   // End card.

@@ -1,9 +1,9 @@
 .DEFAULT_GOAL := all
 CXX ?= g++
 CXXFLAGS ?= -std=c++20 -O3 -march=native -pthread -Wall -Wextra -Wno-unused-parameter
-MINI3D_DIR ?= ../..
-include $(MINI3D_DIR)/mini3d.mk
-CXXFLAGS += $(MINI3D_CXXFLAGS)
+MILKMAN3D_DIR ?= ../..
+include $(MILKMAN3D_DIR)/milkman3d.mk
+CXXFLAGS += $(MILKMAN3D_CXXFLAGS)
 BIN := build/hello_scene
 AUDIO_BIN := build/soundtrack
 AUDIO_WAV := build/soundtrack.wav
@@ -12,13 +12,13 @@ AUDIO_WAV := build/soundtrack.wav
 
 all: $(BIN) $(AUDIO_WAV)
 
-$(BIN): src/main.cpp src/scene.cpp src/overlay.cpp src/scene.hpp $(MINI3D_DIR)/build/libmini3d.a
+$(BIN): src/main.cpp src/scene.cpp src/overlay.cpp src/scene.hpp $(MILKMAN3D_DIR)/build/libmilkman3d.a
 	@mkdir -p build
-	$(CXX) $(CXXFLAGS) -o $@ src/main.cpp src/scene.cpp src/overlay.cpp $(MINI3D_LIBS)
+	$(CXX) $(CXXFLAGS) -o $@ src/main.cpp src/scene.cpp src/overlay.cpp $(MILKMAN3D_LIBS)
 
-$(AUDIO_BIN): src/audio.cpp $(MINI3D_DIR)/build/libmini3d.a
+$(AUDIO_BIN): src/audio.cpp $(MILKMAN3D_DIR)/build/libmilkman3d.a
 	@mkdir -p build
-	$(CXX) -std=c++20 -O2 -Wall -Wextra $(MINI3D_CXXFLAGS) -o $@ src/audio.cpp $(MINI3D_LIBS)
+	$(CXX) -std=c++20 -O2 -Wall -Wextra $(MILKMAN3D_CXXFLAGS) -o $@ src/audio.cpp $(MILKMAN3D_LIBS)
 
 $(AUDIO_WAV): $(AUDIO_BIN)
 	$(AUDIO_BIN) $@

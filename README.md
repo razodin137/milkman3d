@@ -1,4 +1,4 @@
-# mini3d
+# milkman3d
 
 A compact C++20 engine for small stylized 3D animations and playable scenes. It ships with everything between your scene code and a finished video or live window:
 
@@ -23,7 +23,7 @@ _`examples/hello_scene` rendered by the engine: custom albedo ribbon, gold rings
 Host requirements (Arch names): `g++`, `make`, `pkg-config`, `cairo`, `sdl3`, `ffmpeg`.
 
 ```sh
-make                 # build/libmini3d.a
+make                 # build/libmilkman3d.a
 make test            # math, mesh, renderer, overlay and audio tests
 make example         # builds examples/hello_scene
 make template        # builds templates/story
@@ -43,19 +43,19 @@ make
 make play
 ```
 
-The script copies `templates/story/` and points its Makefile at this engine checkout by absolute path. Projects inside this repo can keep the relative `MINI3D_DIR ?= ../..` / `../../..` setting.
+The script copies `templates/story/` and points its Makefile at this engine checkout by absolute path. Projects inside this repo can keep the relative `MILKMAN3D_DIR ?= ../..` / `../../..` setting.
 
 ## The mental model
 
-A story is a `mini3d::Player`:
+A story is a `milkman3d::Player`:
 
 ```cpp
-class MyStory : public mini3d::Player {
+class MyStory : public milkman3d::Player {
 public:
   float duration() const override { return 8.0f; }
-  mini3d::SceneFrame frame(float time) override;      // geometry, camera, lights, glows
-  void applyOverlay(mini3d::Image &img, float t) override; // optional titles/end card
-  void setOrbit(const mini3d::CameraOrbit &o) override;    // optional camera interaction
+  milkman3d::SceneFrame frame(float time) override;      // geometry, camera, lights, glows
+  void applyOverlay(milkman3d::Image &img, float t) override; // optional titles/end card
+  void setOrbit(const milkman3d::CameraOrbit &o) override;    // optional camera interaction
   void resetOrbit() override;
 };
 ```
@@ -74,17 +74,17 @@ public:
 `main.cpp` is then three lines of wiring:
 
 ```cpp
-#include <mini3d/app.hpp>
+#include <milkman3d/app.hpp>
 #include "scene.hpp"
 
 int main(int argc, char **argv) {
   MyStory story;
-  mini3d::AppOptions opts;
+  milkman3d::AppOptions opts;
   opts.title = "My Story";
   opts.defaultVideo = "story.mp4";
   opts.defaultAudio = "build/soundtrack.wav";
   opts.viewer.audioPath = "build/soundtrack.wav";
-  return mini3d::runApp(story, argc, argv, opts);
+  return milkman3d::runApp(story, argc, argv, opts);
 }
 ```
 
@@ -99,16 +99,16 @@ int main(int argc, char **argv) {
 
 ## Headers
 
-| Header                  | Contents                                                                                                         |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `<mini3d/math.hpp>`     | Vectors, 4×4 matrices, transforms, easing, hashes, value noise and fBm                                           |
-| `<mini3d/mesh.hpp>`     | `Material`, `AlbedoFn`, `Mesh`, `Vertex`, `meshgen::*` generators                                                |
-| `<mini3d/renderer.hpp>` | `SceneFrame`, `Environment`, `PostConfig`, `DrawItem`, `PointLight`, `Glow`, `Camera`, `CameraOrbit`, `Renderer` |
-| `<mini3d/overlay.hpp>`  | `OverlayCanvas`, `drawSoftText`, `drawSpacedText`, `textWidth`, `spacedWidth`                                    |
-| `<mini3d/audio.hpp>`    | `Mix`, `midiHz`, pluck/pad/bass/chime/kick/shaker/chirp/creak/thud/pop/gulp, `writeWav`                          |
-| `<mini3d/player.hpp>`   | The `Player` interface                                                                                           |
-| `<mini3d/viewer.hpp>`   | `ViewerOptions`, `runViewer`                                                                                     |
-| `<mini3d/app.hpp>`      | `AppOptions`, `runApp`                                                                                           |
+| Header                     | Contents                                                                                                         |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `<milkman3d/math.hpp>`     | Vectors, 4×4 matrices, transforms, easing, hashes, value noise and fBm                                           |
+| `<milkman3d/mesh.hpp>`     | `Material`, `AlbedoFn`, `Mesh`, `Vertex`, `meshgen::*` generators                                                |
+| `<milkman3d/renderer.hpp>` | `SceneFrame`, `Environment`, `PostConfig`, `DrawItem`, `PointLight`, `Glow`, `Camera`, `CameraOrbit`, `Renderer` |
+| `<milkman3d/overlay.hpp>`  | `OverlayCanvas`, `drawSoftText`, `drawSpacedText`, `textWidth`, `spacedWidth`                                    |
+| `<milkman3d/audio.hpp>`    | `Mix`, `midiHz`, pluck/pad/bass/chime/kick/shaker/chirp/creak/thud/pop/gulp, `writeWav`                          |
+| `<milkman3d/player.hpp>`   | The `Player` interface                                                                                           |
+| `<milkman3d/viewer.hpp>`   | `ViewerOptions`, `runViewer`                                                                                     |
+| `<milkman3d/app.hpp>`      | `AppOptions`, `runApp`                                                                                           |
 
 ## Materials
 
@@ -119,15 +119,15 @@ Built-in `Material::pattern` values: `Solid`, `FurSpots`, `Foliage`, `Ground`, `
 Set `Material::albedo` to a function pointer for anything story-specific:
 
 ```cpp
-mini3d::Vec3 mySurface(const mini3d::Material &m, const mini3d::Vec3 &worldPos,
-                       const mini3d::Vec3 &localPos) {
+milkman3d::Vec3 mySurface(const milkman3d::Material &m, const milkman3d::Vec3 &worldPos,
+                       const milkman3d::Vec3 &localPos) {
   float bands = std::sin(localPos.y * 24.0f + m.seed);
-  return mini3d::lerp(m.color, m.color2, mini3d::smoothstep(-0.2f, 0.2f, bands));
+  return milkman3d::lerp(m.color, m.color2, milkman3d::smoothstep(-0.2f, 0.2f, bands));
 }
 
-mini3d::Material mat = mini3d::solid(0xE76F51, 0.3f, 32.0f);
-mat.color2 = mini3d::srgb(0xFFE8C8);
-mat.pattern = mini3d::Pattern::Custom;
+milkman3d::Material mat = milkman3d::solid(0xE76F51, 0.3f, 32.0f);
+mat.color2 = milkman3d::srgb(0xFFE8C8);
+mat.pattern = milkman3d::Pattern::Custom;
 mat.albedo = &mySurface;
 ```
 
@@ -165,12 +165,12 @@ Add local colour with `PointLight { pos, color, intensity, radius }`. Add additi
 ## Project layout
 
 ```text
-include/mini3d/     public headers
+include/milkman3d/     public headers
 src/                renderer, overlay, audio, viewer and app runner
 examples/hello_scene/   small illustrated twilight demo with soundtrack
 templates/story/    minimal playable story skeleton
 tests/test_engine.cpp   headless engine tests
-mini3d.mk           Make include for story projects
+milkman3d.mk           Make include for story projects
 scripts/new-story.sh    scaffold a new story from the template
 ```
 
@@ -184,4 +184,4 @@ scripts/new-story.sh    scaffold a new story from the template
 
 ## Provenance
 
-Extracted from the _Milk at the Door_ animation project (`2026-12-29-cplusplus`), which remains the reference story and now depends on this engine through `mini3d.mk`.
+Extracted from the _Milk at the Door_ animation project (`2026-12-29-cplusplus`), which remains the reference story and now depends on this engine through `milkman3d.mk`.

@@ -1,11 +1,11 @@
-#include <mini3d/renderer.hpp>
+#include <milkman3d/renderer.hpp>
 
 #include <atomic>
 #include <cmath>
 #include <cstring>
 #include <thread>
 
-namespace mini3d {
+namespace milkman3d {
 namespace {
 
 constexpr int kMaxThreads = 24;
@@ -909,4 +909,4 @@ Image Renderer::render(const SceneFrame &scene, float time) {
   return img;
 }
 
-} // namespace mini3d
+} // namespace milkman3d

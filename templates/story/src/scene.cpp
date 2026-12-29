@@ -1,8 +1,8 @@
 #include "scene.hpp"
 
-#include <mini3d/renderer.hpp>
+#include <milkman3d/renderer.hpp>
 
-using namespace mini3d;
+using namespace milkman3d;
 
 namespace {
 

@@ -5,10 +5,10 @@ CAIRO_LIBS := $(shell pkg-config --libs cairo)
 SDL3_CFLAGS := $(shell pkg-config --cflags sdl3)
 SDL3_LIBS := $(shell pkg-config --libs sdl3)
 INCLUDES := -Iinclude
-LIB := build/libmini3d.a
+LIB := build/libmilkman3d.a
 LIB_SRCS := src/renderer.cpp src/overlay.cpp src/audio.cpp src/viewer.cpp src/app.cpp
 LIB_OBJS := $(patsubst src/%.cpp,build/obj/%.o,$(LIB_SRCS))
-HEADERS := $(wildcard include/mini3d/*.hpp)
+HEADERS := $(wildcard include/milkman3d/*.hpp)
 
 .PHONY: all check example template test clean demo
 

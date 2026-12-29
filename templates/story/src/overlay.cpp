@@ -1,13 +1,13 @@
 #include "overlay.hpp"
 
-#include <mini3d/overlay.hpp>
+#include <milkman3d/overlay.hpp>
 
 #include <algorithm>
 #include <cmath>
 
 namespace {
 
-using namespace mini3d;
+using namespace milkman3d;
 
 inline float clamp01(float x) { return std::max(0.0f, std::min(1.0f, x)); }
 inline float smoothstepF(float a, float b, float x) {
@@ -49,7 +49,7 @@ void applyTemplateOverlay(Image &img, float time) {
   cairo_select_font_face(cr, "Adwaita Sans", CAIRO_FONT_SLANT_NORMAL, CAIRO_FONT_WEIGHT_BOLD);
   cairo_set_font_size(cr, 20.0f * S);
   cairo_set_source_rgba(cr, 0.98f, 0.86f, 0.68f, 0.92f * titleAlpha);
-  float w = spacedWidth(cr, "A MINI3D STORY", 5.5f * S);
-  drawSpacedText(cr, "A MINI3D STORY", cx - w * 0.5f, cy * 0.36f - 96.0f * S, 5.5f * S);
+  float w = spacedWidth(cr, "A MILKMAN3D STORY", 5.5f * S);
+  drawSpacedText(cr, "A MILKMAN3D STORY", cx - w * 0.5f, cy * 0.36f - 96.0f * S, 5.5f * S);
   canvas.commit(img);
 }

@@ -1,11 +1,11 @@
-#include <mini3d/audio.hpp>
+#include <milkman3d/audio.hpp>
 
 #include <cmath>
 #include <cstdio>
 #include <string>
 #include <vector>
 
-using namespace mini3d::audio;
+using namespace milkman3d::audio;
 
 int main(int argc, char **argv) {
   const std::string outPath = argc > 1 ? argv[1] : "build/soundtrack.wav";

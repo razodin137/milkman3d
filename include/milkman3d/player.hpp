@@ -2,7 +2,7 @@
 
 #include "renderer.hpp"
 
-namespace mini3d {
+namespace milkman3d {
 
 // A playable story or scene. The viewer and CLI runner only talk to this interface.
 class Player {
@@ -23,4 +23,4 @@ public:
   virtual void resetOrbit() {}
 };
 
-} // namespace mini3d
+} // namespace milkman3d

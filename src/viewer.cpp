@@ -1,4 +1,4 @@
-#include <mini3d/viewer.hpp>
+#include <milkman3d/viewer.hpp>
 
 #include <SDL3/SDL.h>
 
@@ -11,7 +11,7 @@
 #include <string>
 #include <vector>
 
-namespace mini3d {
+namespace milkman3d {
 namespace {
 
 struct AudioState {
@@ -294,4 +294,4 @@ int runViewer(Player &player, const ViewerOptions &opts) {
   return 0;
 }
 
-} // namespace mini3d
+} // namespace milkman3d

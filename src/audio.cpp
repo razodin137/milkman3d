@@ -1,10 +1,10 @@
-#include <mini3d/audio.hpp>
+#include <milkman3d/audio.hpp>
 
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
 
-namespace mini3d::audio {
+namespace milkman3d::audio {
 namespace {
 
 constexpr double kPI = 3.14159265358979323846;
@@ -243,4 +243,4 @@ bool writeWav(const Mix &mix, const std::string &path, const WriteOptions &opts)
   return true;
 }
 
-} // namespace mini3d::audio
+} // namespace milkman3d::audio

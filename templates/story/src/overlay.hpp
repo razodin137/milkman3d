@@ -1,5 +1,5 @@
 #pragma once
 
-#include <mini3d/renderer.hpp>
+#include <milkman3d/renderer.hpp>
 
-void applyTemplateOverlay(mini3d::Image &image, float time);
+void applyTemplateOverlay(milkman3d::Image &image, float time);

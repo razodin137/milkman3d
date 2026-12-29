@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-namespace mini3d::audio {
+namespace milkman3d::audio {
 
 // Stereo float mix buffer. All add* functions schedule into a Mix at absolute times.
 struct Mix {
@@ -47,4 +47,4 @@ double softClip(double x);
 // Apply fades, saturation and peak normalisation, then write a 16-bit stereo WAV.
 bool writeWav(const Mix &mix, const std::string &path, const WriteOptions &opts = {});
 
-} // namespace mini3d::audio
+} // namespace milkman3d::audio

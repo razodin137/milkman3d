@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace mini3d {
+namespace milkman3d {
 
 struct DrawItem {
   const Mesh *mesh = nullptr;
@@ -233,4 +233,4 @@ private:
   static float spotsMask(const Vec3 &dir, float freq, float radius, float seed);
 };
 
-} // namespace mini3d
+} // namespace milkman3d

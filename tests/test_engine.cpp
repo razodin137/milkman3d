@@ -1,8 +1,8 @@
-#include <mini3d/audio.hpp>
-#include <mini3d/math.hpp>
-#include <mini3d/mesh.hpp>
-#include <mini3d/overlay.hpp>
-#include <mini3d/renderer.hpp>
+#include <milkman3d/audio.hpp>
+#include <milkman3d/math.hpp>
+#include <milkman3d/mesh.hpp>
+#include <milkman3d/overlay.hpp>
+#include <milkman3d/renderer.hpp>
 
 #include <atomic>
 #include <cmath>
@@ -10,7 +10,7 @@
 #include <cstring>
 #include <vector>
 
-using namespace mini3d;
+using namespace milkman3d;
 
 namespace {
 
@@ -185,7 +185,7 @@ void testRenderer() {
 }
 
 void testAudio() {
-  using namespace mini3d::audio;
+  using namespace milkman3d::audio;
   Mix a(0.4);
   resetNoise(1234u);
   addPluck(a, 0.0, 440.0, 0.3, 0.2, 0.0, false);
@@ -228,6 +228,6 @@ int main() {
     std::fprintf(stderr, "%d test(s) failed\n", gFailures);
     return 1;
   }
-  std::printf("mini3d tests passed\n");
+  std::printf("milkman3d tests passed\n");
   return 0;
 }

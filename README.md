@@ -14,6 +14,10 @@ A compact C++20 engine for small stylized 3D animations and playable scenes. It 
 
 It is not a game engine. There is no scene editor, GPU backend, skeletal animation system or asset pipeline. Every scene is ordinary C++ that returns a list of draw items each frame.
 
+![hello_scene: a ribbon-wrapped orb floating over a stone pedestal in a twilight garden](docs/hello_scene.png)
+
+_`examples/hello_scene` rendered by the engine: custom albedo ribbon, gold rings, point light, glows, shadows and procedural sky, with its synthesized soundtrack._
+
 ## Quick start
 
 Host requirements (Arch names): `g++`, `make`, `pkg-config`, `cairo`, `sdl3`, `ffmpeg`.
